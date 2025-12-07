@@ -1,0 +1,113 @@
+/* ===== 전역 초기화 ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;background:#f8fafc;color:#111;line-height:1.5}
+.max-w{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ===== 헤더 ===== */
+header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
+
+/* 1. 패딩 수정 (1rem 0 -> 1rem) : 좌우 여백 확보 */
+.header-top { display: flex; align-items: center; justify-content: space-between; padding: 1rem; }
+
+.logo { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.logo-icon { width: 38px; height: 38px; border-radius: 8px; background: linear-gradient(135deg, #9333ea, #6366f1); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+
+/* 2. 폰트 크기 수정 (1.25rem -> 1.5rem) : 로고 크기 통일 */
+.logo-text { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #9333ea, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* 검색창 스타일 index와 통일 */
+.header-search { display: flex; align-items: center; gap: 0.5rem; background: #f3f4f6; border-radius: 2rem; padding: 0.5rem 1rem; flex: 1; max-width: 400px; margin: 0 2rem; }
+.header-search i { color: #9ca3af; }
+.header-search input { border: none; background: transparent; outline: none; flex: 1; font-size: 0.875rem; }
+
+.header-icons { display: flex; align-items: center; gap: 1rem; }
+.icon-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; color: #4b5563; }
+.icon-btn:hover { background: #f3f4f6; }
+
+/* 3. 버튼 패딩 수정 (.75rem -> 1.25rem) : 버튼 너비 통일 */
+.profile-btn { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 0.5rem 1.25rem; 
+  background: linear-gradient(135deg, #9333ea, #6366f1); 
+  color: #fff; 
+  border-radius: 2rem; 
+  cursor: pointer; 
+  transition: all 0.2s; 
+  font-size: 0.875rem; 
+  font-weight: 600; 
+  white-space: nowrap;
+  gap: 0; /* 아이콘을 없앴으므로 gap 제거 */
+}
+.profile-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4); }
+
+/* 내비게이션 스타일 통일 */
+nav { display: flex; gap: 0.5rem; padding: 0 1rem 0.75rem; overflow-x: auto; }
+nav a { padding: 0.5rem 1rem; font-size: 0.9rem; color: #4b5563; font-weight: 500; border-radius: 2rem; transition: all 0.2s; white-space: nowrap; }
+nav a:hover { background: #f3f4f6; transform: none; } /* transform 효과 제거하여 메인과 통일 */
+
+/* ===== 상세 컨테이너 ===== */
+.detail-container{max-width:1000px;margin:1.5rem auto;padding:1rem}
+
+/* 뒤로가기 버튼 */
+.back-btn{
+  display:inline-block;
+  align-items:center;
+  justify-content:center;
+  gap:0.2rem;
+  padding:.45rem .7rem;
+  border-radius:.5rem;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  cursor:pointer;
+  min-width:92px;
+}
+.back-btn:hover{border-color:#9333ea;color:#9333ea}
+
+.detail-header{text-align:center;margin:1rem 0 1.6rem}
+.detail-header h1{font-size:1.9rem;background:linear-gradient(90deg,#9333ea,#6366f1);-webkit-background-clip:text;color:transparent}
+.detail-header .subtitle{color:#6b7280;margin-top:.45rem}
+
+.detail-book-card{display:flex;gap:1.8rem;background:#fff;border:1px solid #eaeef2;padding:1.4rem;border-radius:14px;align-items:center}
+.detail-book-cover-img{width:250px;height:auto;border-radius:10px;object-fit:cover;box-shadow:0 18px 36px rgba(99,102,241,0.12)}
+.detail-book-info{flex:1}
+.detail-book-info h2{font-size:1.25rem;margin-bottom:.5rem}
+.detail-book-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.detail-meta-item{background:#f5f3ff;padding:.45rem .8rem;border-radius:999px;color:#7c3aed;font-weight:600;font-size:.9rem}
+
+.detail-book-desc{color:#4b5563;margin-top:.4rem;line-height:1.7}
+
+/* ===== 평점/좋아요 등 ===== */
+.detail-rating-section{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;padding:1rem;border-radius:12px;background:#fff;border:1px solid #eaeef2}
+.detail-rating-left{display:flex;gap:1rem;align-items:center}
+.detail-rating-score{font-size:2.3rem;color:#9333ea;font-weight:800}
+.detail-rating-stars{color:#f59e0b;font-size:1.05rem}
+.detail-like-section{display:flex;align-items:center;gap:.9rem;margin-top:1rem}
+.detail-like-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.65rem 1rem;border-radius:999px;border:0;background:linear-gradient(135deg,#9333ea,#6366f1);color:#fff;font-weight:700;transition:transform .12s,box-shadow .12s}
+.detail-like-btn.liked{background:linear-gradient(135deg,#ff6fa8,#ff7cc7);box-shadow:0 8px 30px rgba(255,127,177,0.12)}
+.detail-like-count{color:#7c3aed;font-weight:700}
+
+/* ===== 키워드 ===== */
+.detail-keywords-section{margin-top:1.4rem}
+.detail-keywords{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem}
+.detail-keyword{padding:.45rem .85rem;border-radius:999px;background:#f5f3ff;color:#7c3aed;transition:transform .15s,box-shadow .12s}
+.detail-keyword:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(147,51,234,0.06)}
+
+/* ===== 리뷰 섹션 ===== */
+.detail-review-section{margin-top:1.4rem;background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #eaeef2}
+.detail-review-form{display:flex;flex-direction:column;gap:.7rem}
+.detail-review-form textarea{width:100%;height:120px;border-radius:10px;border:1px solid #e6e9ee;padding:1rem;background:#fbfdff;resize:none;font-size:1rem}
+.detail-form-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;gap:1rem}
+.detail-star-rating{display:flex;gap:.45rem;align-items:center}
+.detail-star-rating span{font-size:1.8rem;color:#d1d5db;cursor:pointer;transition:transform .12s}
+.detail-star-rating span:hover{transform:translateY(-4px)}
+.detail-star-rating span.active{color:#f59e0b;transform:translateY(-2px)}
+.detail-submit-btn{padding:.65rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#9333ea,#6366f1);color:#fff;border:0;font-weight:700}
+
+.detail-reviews-list{margin-top:1rem;display:flex;flex-direction:column;gap:.9rem}
+.detail-review-item{background:#fbfdff;padding:1rem;border-radius:10px;border:1px solid #eef2f6}
+.detail-review-item strong{color:#7c3aed}

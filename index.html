@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>북트렌드 코리아 - 메인</title>
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="css/index_style.css">
+</head>
+<body>
+  <header>
+    <div class="max-w header-top">
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="book-open" style="width:1.25rem;height:1.25rem;color:#fff"></i>
+        </div>
+        <span class="logo-text">북트렌드</span>
+      </div>
+      
+      <div class="header-search">
+        <i data-lucide="search" style="width:1rem;height:1rem;color:#9ca3af"></i>
+        <input type="text" placeholder="책 제목, 저자, 출판사 검색">
+      </div>
+      <div class="header-icons">
+        <div class="icon-btn"><i data-lucide="bell" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        <div class="icon-btn"><i data-lucide="heart" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        <div class="icon-btn"><i data-lucide="shopping-cart" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        
+        <div class="profile-btn" onclick="location.href='mypage.html'" style="cursor: pointer;">
+          <i data-lucide="user-circle" style="width:1.25rem;height:1.25rem;margin-right:0.25rem"></i>
+          <span>마이프로필</span>
+        </div>
+      </div>
+    </div>
+    <nav class="max-w">
+      <a href="#" class="active">홈</a><a href="top10.html">베스트셀러</a><a href="#">신간</a><a href="#">이벤트</a><a href="#">MD추천</a><a href="#">작가인터뷰</a><a href="#">북클럽</a>
+    </nav>
+  </header>
+
+  <div class="carousel-section">
+    <div class="carousel-container" id="carousel">
+      <div class="carousel-slide">
+        <div style="width:100%;height:400px;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4f46e5 100%)"></div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <span class="carousel-badge">🔥 이번 주 트렌드</span>
+            <h2>대한민국이 지금 읽는 책</h2>
+            <p>2025년 베스트셀러 TOP 10을 확인하세요.</p>
+            <a href="top10.html" class="carousel-btn">TOP 10 보러가기</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div style="width:100%;height:400px;background:linear-gradient(135deg,#7c2d12 0%,#c2410c 50%,#ea580c 100%)"></div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <span class="carousel-badge">📚 2025 노벨문학상</span>
+            <h2>한강, 노벨문학상 수상</h2>
+            <p>한국 최초 노벨문학상 수상의 역사적 순간.</p>
+            <a class="carousel-btn">한강 작품 보기</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div style="width:100%;height:400px;background:linear-gradient(135deg,#134e4a 0%,#0d9488 50%,#14b8a6 100%)"></div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <span class="carousel-badge">✨ 12월 신간</span>
+            <h2>올해의 마지막 책</h2>
+            <p>2025년을 마무리할 특별한 신간들을 만나보세요.</p>
+            <a class="carousel-btn">신간 둘러보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="carousel-arrow prev" onclick="prevSlide()">
+      <img src="./im/images/al.png">
+    </div>
+    <div class="carousel-arrow next" onclick="nextSlide()">
+      <img src="./im/images/ar.png">
+    </div>
+    
+    <div class="carousel-nav" id="carouselNav"></div>
+  </div>
+
+  <div class="max-w">
+    <div class="quick-menu">
+      <a href="top10.html" class="quick-item">
+        <div class="quick-icon"><img src="./im/images/Group 13.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div>
+        <span>베스트 TOP10</span>
+      </a>
+      
+      <div class="quick-item"><div class="quick-icon"><img src="./im/images/Group 14.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div><span>신간 도서</span></div>
+      <div class="quick-item"><div class="quick-icon"><img src="./im/images/Group 15.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div><span>할인 이벤트</span></div>
+      <div class="quick-item"><div class="quick-icon"><img src="./im/images/Group 16.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div><span>MD 추천</span></div>
+      <div class="quick-item"><div class="quick-icon"><img src="./im/images/Group 17.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div><span>독자 리뷰</span></div>
+      <div class="quick-item"><div class="quick-icon"><img src="./im/images/Group 18.png" style= "width: 100%; height: 100%; object-fit: cover; border-radius: 0.8rem;"></div><span>북클럽</span></div>
+    </div>
+
+  <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="flame" style="width:1.5rem;height:1.5rem;color:#ef4444"></i> 실시간 베스트셀러</h2>
+        <a href="top10.html" class="section-more">전체보기 <i data-lucide="chevron-right" style="width:1rem;height:1rem"></i></a>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="book-grid" id="bestGrid"></div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-content"><h3>📖 2025 연말 독서 결산</h3><p>올해 당신이 읽은 책들을 돌아보세요.</p></div>
+      <a class="banner-btn">결산 보러가기</a>
+    </div>
+
+    </div>
+
+  <footer>
+    <div class="max-w">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3 class="logo-text" style="font-size:1.5rem;margin-bottom:0.75rem">북트렌드</h3><p>대한민국 도서 트렌드 아카이브<br>최신 베스트셀러부터 숨겨진 명작까지</p></div>
+        <div class="footer-col"><h4>서비스</h4><a href="#">베스트셀러</a><a href="#">신간</a><a href="#">이벤트</a><a href="#">북클럽</a></div>
+        <div class="footer-col"><h4>고객지원</h4><a href="#">자주 묻는 질문</a><a href="#">1:1 문의</a><a href="#">공지사항</a><a href="#">이용약관</a></div>
+        <div class="footer-col"><h4>파트너</h4><a href="#">교보문고</a><a href="#">예스24</a><a href="#">알라딘</a><a href="#">영풍문고</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 북트렌드 코리아. All rights reserved.</span><div class="footer-socials"><a href="#"><i data-lucide="instagram" style="width:1rem;height:1rem;color:#fff"></i></a><a href="#"><i data-lucide="twitter" style="width:1rem;height:1rem;color:#fff"></i></a><a href="#"><i data-lucide="youtube" style="width:1rem;height:1rem;color:#fff"></i></a></div></div>
+    </div>
+  </footer>
+
+  <script src="js/index_script.js"></script>
+  
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>북트렌드 코리아 - 마이페이지</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/mypage_style.css">
+</head>
+<body>
+  <header>
+    <div class="max-w header-top">
+      <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+        <div class="logo-icon">
+          <i data-lucide="book-open" style="width:1.25rem;height:1.25rem;color:#fff"></i>
+        </div>
+        <span class="logo-text">북트렌드</span>
+      </a>
+      
+      <div class="header-search">
+        <i data-lucide="search" style="width:1rem;height:1rem;color:#9ca3af"></i>
+        <input type="text" placeholder="책 제목, 저자, 출판사 검색">
+      </div>
+      <div class="header-icons">
+        <div class="icon-btn"><i data-lucide="bell" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        <div class="icon-btn"><i data-lucide="heart" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        <div class="icon-btn"><i data-lucide="shopping-cart" style="width:1.25rem;height:1.25rem;color:#4b5563"></i></div>
+        
+       <div class="profile-btn" onclick="location.href='mypage.html'" style="cursor: pointer;">
+          <i data-lucide="user-circle" style="width:1.25rem;height:1.25rem;margin-right:0.25rem"></i>
+          <span>마이프로필</span>
+        </div>
+      </div>
+    </div>
+    <nav class="max-w">
+      <a href="index.html">홈</a><a href="top10.html">베스트셀러</a><a href="#">신간</a><a href="#">이벤트</a><a href="#">MD추천</a><a href="#">작가인터뷰</a><a href="#">북클럽</a>
+    </nav>
+  </header>
+
+  <div class="mypage-hero">
+    <div class="mypage-hero-inner">
+      <div class="profile-avatar" id="profileAvatar">📚</div>
+      <div class="profile-info">
+        <h2 class="profile-name" id="profileName">김독서</h2>
+        <p class="profile-email" id="profileEmail">booklover@email.com</p>
+        <div class="profile-level"><div class="level-badge">🏆</div><span id="profileLevel">골드 리더 Lv.12</span></div>
+      </div>
+      <button class="edit-btn" onclick="openModal()"><i data-lucide="edit-3" style="width:1rem;height:1rem"></i> 프로필 수정</button>
+    </div>
+  </div>
+  
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">📖</div><div class="stat-value" id="statBooks">24</div><div class="stat-label">읽은 책</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">❤️</div><div class="stat-value" id="statLikes">8</div><div class="stat-label">좋아요</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">⭐</div><div class="stat-value" id="statReviews">5</div><div class="stat-label">리뷰</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)">🎯</div><div class="stat-value" id="statPoints">1,250</div><div class="stat-label">포인트</div></div>
+  </div>
+  
+  <div class="mypage-content">
+    <button class="back-btn" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:1rem;height:1rem"></i> 메인으로 돌아가기</button>
+    
+    <div class="mypage-section">
+      <div class="mypage-section-header">
+        <h3 class="mypage-section-title"><i data-lucide="heart" style="width:1.25rem;height:1.25rem;color:#ef4444"></i> 좋아요 한 책</h3>
+        <span class="view-all">전체보기 <i data-lucide="chevron-right" style="width:1rem;height:1rem"></i></span>
+      </div>
+      <div class="book-list" id="likedBooks"></div>
+    </div>
+    
+    <div class="mypage-section">
+      <div class="mypage-section-header">
+        <h3 class="mypage-section-title"><i data-lucide="message-square" style="width:1.25rem;height:1.25rem;color:#9333ea"></i> 내가 남긴 리뷰</h3>
+        <span class="view-all">전체보기 <i data-lucide="chevron-right" style="width:1rem;height:1rem"></i></span>
+      </div>
+      <div class="mypage-tabs">
+        <div class="mypage-tab active" onclick="switchReviewTab(this, 'all')">전체</div>
+        <div class="mypage-tab" onclick="switchReviewTab(this, 'recent')">최신순</div>
+        <div class="mypage-tab" onclick="switchReviewTab(this, 'rating')">평점순</div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header"><h3 class="modal-title">회원정보 수정</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="form-group"><label class="form-label">프로필 아바타</label><div class="avatar-select" id="avatarSelect"></div></div>
+      <div class="form-group"><label class="form-label">닉네임</label><input type="text" class="form-input" id="editName" placeholder="닉네임을 입력하세요"></div>
+      <div class="form-group"><label class="form-label">이메일</label><input type="email" class="form-input" id="editEmail" placeholder="이메일을 입력하세요"></div>
+      <div class="form-group"><label class="form-label">자기소개</label><input type="text" class="form-input" id="editBio" placeholder="한 줄 자기소개"></div>
+      <button class="save-btn" onclick="saveProfile()">저장하기</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="max-w">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3 class="logo-text" style="font-size:1.5rem;margin-bottom:0.75rem">북트렌드</h3><p>대한민국 도서 트렌드 아카이브<br>최신 베스트셀러부터 숨겨진 명작까지</p></div>
+        <div class="footer-col"><h4>서비스</h4><a href="#">베스트셀러</a><a href="#">신간</a><a href="#">이벤트</a><a href="#">북클럽</a></div>
+        <div class="footer-col"><h4>고객지원</h4><a href="#">자주 묻는 질문</a><a href="#">1:1 문의</a><a href="#">공지사항</a><a href="#">이용약관</a></div>
+        <div class="footer-col"><h4>파트너</h4><a href="#">교보문고</a><a href="#">예스24</a><a href="#">알라딘</a><a href="#">영풍문고</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 북트렌드 코리아. All rights reserved.</span><div class="footer-socials"><a href="#"><i data-lucide="instagram" style="width:1rem;height:1rem;color:#fff"></i></a><a href="#"><i data-lucide="twitter" style="width:1rem;height:1rem;color:#fff"></i></a><a href="#"><i data-lucide="youtube" style="width:1rem;height:1rem;color:#fff"></i></a></div></div>
+    </div>
+  </footer>
+
+<script src="js/mypage_script.js"></script>
+
+</body>
+</html>
